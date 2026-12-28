@@ -40,7 +40,7 @@ svg text { font: 700 .135px Outfit, sans-serif; text-anchor: middle; dominant-ba
 .cloth::before { content: ""; display: block; height: 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='75' height='72' viewBox='0 0 150 144' fill='none' stroke-width='9'%3E%3Cpath stroke='%23f2ae5b' d='M0-2 74 72 0 146M150-2 76 72 150 146'/%3E%3Cpath stroke='%23e8623a' d='M0 30 42 72 0 114M150 30 108 72 150 114'/%3E%3Cpath fill='%23f2ae5b' d='M0 53 19 72 0 91ZM150 53 131 72 150 91Z'/%3E%3Cpath fill='%23fbfaf6' d='M75 20 93 2H57ZM75 124 93 142H57Z'/%3E%3C/svg%3E") center / 75px 72px repeat-x; }
 
 .how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
-.steps { padding-block: 112px 0; }
+.steps { padding-block: 112px 17vh; }
 .steps article { min-height: 68vh; display: flex; flex-direction: column; justify-content: center; }
 .steps p { max-width: 30em; margin-top: 14px; color: var(--soft); font-size: 20px; }
 .steps .phone { display: none; }
