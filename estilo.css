@@ -30,7 +30,3 @@ tr + tr td, tbody td { border-top: 1px solid var(--edge); }
 mark { background: #ffd76a; color: #14233b; }
 footer { margin-top: 48px; padding-top: 20px; padding-bottom: 40px;
   color: var(--soft); font-size: 15px; }
-.home { text-align: center; padding-top: 14vh; }
-.home img { width: 112px; height: 112px; border-radius: 25px; }
-.home h1 { margin-top: 20px; }
-.home p { color: var(--soft); max-width: 460px; margin-inline: auto; }

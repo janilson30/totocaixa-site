@@ -4,17 +4,126 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Totocaixa</title>
-<meta name="description" content="A app para organizar uma totocaixa entre pessoas que se conhecem.">
+<meta name="description" content="A app para organizar uma totocaixa entre pessoas que se conhecem: quem já contribuiu, quanto falta e de quem é a vez de receber.">
+<meta property="og:title" content="Totocaixa: cada um na sua vez">
+<meta property="og:description" content="A app para organizar uma totocaixa entre pessoas que se conhecem.">
+<meta property="og:image" content="https://totocaixa.com/partilha.png">
+<meta property="og:url" content="https://totocaixa.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c2340">
 <link rel="icon" href="icone.png">
-<link rel="stylesheet" href="estilo.css">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="preload" href="outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="inicio.css">
 </head>
 <body>
-<main class="home">
-<img src="icone.png" alt="">
-<h1>Totocaixa</h1>
-<p>A app para organizar uma totocaixa entre pessoas que se conhecem: quem contribui, quanto, e de quem é a vez de receber.</p>
-<p>Ajuda: <a href="mailto:support@totocaixa.com">support@totocaixa.com</a></p>
-<p><a href="privacidade/">Política de Privacidade</a></p>
+<header class="band">
+  <a class="brand" href="./"><img src="icone.png" alt="" width="40" height="40">Totocaixa</a>
+  <nav aria-label="Nesta página">
+    <a href="#como">Como funciona</a>
+    <a href="#contas">Fazer as contas</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero band">
+  <div class="say">
+    <h1>Cada um na sua vez.</h1>
+    <p>Numa totocaixa, todos põem o mesmo valor e, de cada vez, uma pessoa recebe tudo. A app mostra quem já contribuiu, quanto falta e quem recebe a seguir.</p>
+    <p class="go"><a class="button" href="#como">Ver como funciona</a> <span>Em breve para iPhone</span></p>
+  </div>
+  <div class="stage">
+    <svg id="roda" viewBox="-1.02 -1.04 2.04 2.04" role="img" aria-label="Uma roda com cinco pessoas. Cada uma põe 200 dólares no meio, e quem está em cima recebe os 1.000. Depois a roda gira e é a vez da pessoa seguinte."></svg>
+    <div class="caption">
+      <p id="legenda" aria-hidden="true">Janeiro: é a vez da Maria</p>
+      <button id="pausa" type="button" hidden>Parar a roda</button>
+    </div>
+  </div>
+</section>
+<div class="cloth" aria-hidden="true"></div>
+
+<section id="como" class="how band">
+  <div class="steps">
+    <h2>Do primeiro pagamento à última entrega</h2>
+    <article data-screen="0">
+      <h3>Junte o grupo e escolha a ordem</h3>
+      <p>Diga quanto cada um põe e de quanto em quanto tempo. Arraste os nomes para decidir quem recebe primeiro. As datas acertam-se sozinhas.</p>
+      <div class="phone"><img src="ecra-ordem.webp" width="786" height="1704" alt="A lista das vezes na app: a Maria já recebeu, agora é a vez do João, e seguem-se a Nilda, o Zeca e a Celeste, cada um com a sua data." loading="lazy"></div>
+    </article>
+    <article data-screen="1">
+      <h3>Veja quem já pagou</h3>
+      <p>Um toque regista cada contribuição. Fica à vista quem falta, quanto falta e até quando, e a app envia lembretes antes do prazo.</p>
+      <div class="phone"><img src="ecra-pagos.webp" width="786" height="1704" alt="A lista de pagamentos do mês 2 de 5: três pessoas já pagaram 200 dólares e duas ainda não." loading="lazy"></div>
+    </article>
+    <article data-screen="2">
+      <h3>Entregue e passe a vez</h3>
+      <p>Quando o dinheiro chega a quem é a vez, registe a entrega e a roda avança. Se alguém precisar de receber mais cedo, pode pedir para trocar.</p>
+      <div class="phone"><img src="ecra-entrega.webp" width="786" height="1704" alt="O ecrã da vez do João: 600 de 1.000 dólares já juntos, com o botão para registar a entrega." loading="lazy"></div>
+    </article>
+  </div>
+  <div class="side" aria-hidden="true">
+    <div class="phone big">
+      <img class="on" src="ecra-ordem.webp" width="786" height="1704" alt="">
+      <img src="ecra-pagos.webp" width="786" height="1704" alt="">
+      <img src="ecra-entrega.webp" width="786" height="1704" alt="">
+    </div>
+  </div>
+</section>
+
+<section id="contas" class="sums">
+  <div class="band inner">
+    <div>
+      <h2>Faça as contas ao seu grupo</h2>
+      <form id="calculo">
+        <label for="pessoas">Quantas pessoas <output id="pessoas-valor" for="pessoas">8</output></label>
+        <input id="pessoas" type="range" min="2" max="16" value="8">
+        <label for="valor">Quanto põe cada uma <output id="valor-valor" for="valor">$200</output></label>
+        <input id="valor" type="range" min="10" max="500" step="10" value="200">
+        <fieldset>
+          <legend>De quanto em quanto tempo</legend>
+          <label><input type="radio" name="ritmo" value="semana"><span>Semana</span></label>
+          <label><input type="radio" name="ritmo" value="quinzena"><span>2 semanas</span></label>
+          <label><input type="radio" name="ritmo" value="mes" checked><span>Mês</span></label>
+        </fieldset>
+      </form>
+    </div>
+    <div class="result">
+      <svg id="grupo" viewBox="-1 -1 2 2" aria-hidden="true"></svg>
+      <p aria-live="polite"><strong id="recebe">$1.600</strong> <span id="explica">é o que recebe quando chega a sua vez. A volta completa dura 8 meses.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="trust band">
+  <div>
+    <h2>O dinheiro nunca passa pela app</h2>
+    <p>As pessoas entregam o dinheiro umas às outras, como sempre fizeram. A Totocaixa só guarda o registo, e nunca pede dados do banco nem do cartão.</p>
+  </div>
+  <dl>
+    <div><dt>Cada um vê o que é seu</dt><dd>Quem organiza vê os nomes e os pagamentos. Os outros membros veem as datas e quantos já pagaram, sem nomes.</dd></div>
+    <div><dt>Recibos e extratos em PDF</dt><dd>Partilhe o recibo de uma entrega ou o extrato do grupo com quem precisar.</dd></div>
+    <div><dt>Bloqueio com Face ID</dt><dd>Pode também esconder os valores no ecrã, para abrir a app à vontade ao pé de outras pessoas.</dd></div>
+    <div><dt>Apagar é consigo</dt><dd>Pode apagar a conta quando quiser, dentro da própria app. <a href="privacidade/">Ler a Política de Privacidade</a></dd></div>
+  </dl>
+</section>
+
+<section class="soon">
+  <svg id="fim" viewBox="-1 -1 2 2" aria-hidden="true"></svg>
+  <div class="band inner">
+    <h2>Em breve no seu iPhone</h2>
+    <p>Estamos a acabar os testes. Se tiver uma pergunta ou uma ideia, escreva‑nos.</p>
+    <a class="button light" href="mailto:support@totocaixa.com">support@totocaixa.com</a>
+  </div>
+</section>
 </main>
+
+<div class="cloth" aria-hidden="true"></div>
+<footer class="band">
+  <span>Totocaixa</span>
+  <a href="privacidade/">Política de Privacidade</a>
+  <a href="mailto:support@totocaixa.com">Ajuda</a>
+</footer>
+<script src="inicio.js"></script>
 </body>
 </html>
