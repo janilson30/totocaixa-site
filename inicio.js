@@ -1,5 +1,5 @@
-// The wheel of the logo, as in lib/widgets/login_art.dart: everyone has an
-// equal part, and the one at the top is whose turn it is.
+// A totocaixa as a wheel: everyone has an equal part, and the one at the top
+// is whose turn it is.
 {
   const $ = (id) => document.getElementById(id);
   const TAU = 2 * Math.PI;
@@ -16,8 +16,8 @@
   };
 
   /** A part that is [size] wide, in radians, pointing up. */
-  const part = (size) => {
-    const inner = .215, outer = .8, gap = Math.min(.028, inner * size / 5);
+  const part = (size, inner) => {
+    const outer = .8, gap = Math.min(.028, inner * size / 5);
     const at = (r, a) => `${r * Math.sin(a)} ${-r * Math.cos(a)}`;
     const u = size / 2 - Math.asin(gap / outer), i = size / 2 - Math.asin(gap / inner);
     return `M${at(outer, -u)}A${outer} ${outer} 0 ${u > Math.PI / 2 ? 1 : 0} 1 ${at(outer, u)}` +
@@ -28,7 +28,10 @@
   const slice = (t) => mix([242, 174, 91], [232, 98, 58], t);
   const person = (t) => mix([18, 51, 90], [251, 250, 246], t);
 
-  const wheel = (svg, most) => {
+  /** With room in the middle up to [inner]. */
+  const wheel = (svg, most, inner = .215) => {
+    // Where people stand, and how large they are, with more room there.
+    const mid = inner < .3 ? .5 : .56, large = inner < .3 ? 1 : .78;
     const parts = Array.from({ length: most }, () => {
       const g = add(svg, 'g');
       const who = add(g, 'g');
@@ -51,27 +54,35 @@
         const deg = angle * 360 / TAU;
         g.setAttribute('transform', `rotate(${deg}) translate(0 ${-.1 * lit - .7 * (1 - here)})`);
         g.setAttribute('opacity', here);
-        p.setAttribute('d', part(size));
+        p.setAttribute('d', part(size, inner));
         p.setAttribute('fill', slice(lit));
-        const s = Math.min(1, 5.6 / n) * Math.min(1, size / step);
-        who.setAttribute('transform', `translate(0 ${-.5 - .045 * lit - (1 - s) * .1}) rotate(${-deg}) scale(${s})`);
+        const s = large * Math.min(1, 5.6 / n) * Math.min(1, size / step);
+        who.setAttribute('transform', `translate(0 ${-mid - .045 * lit - (1 - s) * .1}) rotate(${-deg}) scale(${s})`);
         who.setAttribute('fill', person(lit));
       });
     };
     return { draw, hub };
   };
 
+  /** The logo in the middle of a wheel with room for it. */
+  const ROOM = .37;
+  const emblem = (svg) => add(svg, 'image', { href: 'logo.webp', x: -.33, y: -.33, width: .66, height: .66 });
+
   // At the top: five people put in 200 each, one gets it, and it turns.
   {
     const svg = $('roda'), N = 5, EACH = 200;
     const turns = ['Janeiro: é a vez da Maria', 'Fevereiro: é a vez do João',
       'Março: é a vez da Nilda', 'Abril: é a vez do Zeca', 'Maio: é a vez da Celeste'];
-    const { draw, hub } = wheel(svg, N);
-    const total = add(svg, 'text', { fill: NAVY });
+    const { draw, hub } = wheel(svg, N, ROOM);
+    hub.remove();
     const coins = Array.from({ length: N }, () =>
       add(svg, 'circle', { r: .055, fill: CREAM, stroke: NAVY, 'stroke-width': .018 }));
-    // Coins go in under the amount.
-    svg.append(hub, total);
+    // Coins go in behind the shield, which shows how much there is.
+    const shield = emblem(svg);
+    const total = add(svg, 'g');
+    add(total, 'rect', { x: -.17, y: .175, width: .34, height: .13, rx: .065, fill: CREAM, stroke: NAVY, 'stroke-width': .014 });
+    const sum = add(total, 'text', { y: .242, fill: NAVY });
+    sum.style.fontSize = '.09px';
     const pot = add(svg, 'g');
     add(pot, 'circle', { r: .24, fill: CREAM, stroke: NAVY, 'stroke-width': .02 });
     add(pot, 'text', { fill: NAVY }).textContent = money(N * EACH);
@@ -87,18 +98,17 @@
       coins.forEach((c, i) => {
         const go = clamp((s - .3 - i * .36) / .7), a = i * TAU / N;
         if (go === 1) inside++;
-        const r = .42 * (1 - ease(go));
+        const r = .5 * (1 - ease(go));
         c.setAttribute('cx', r * Math.sin(a));
         c.setAttribute('cy', -r * Math.cos(a));
         c.style.display = go > 0 && go < 1 ? '' : 'none';
       });
       const give = ease(clamp((s - 3) / .8)), gone = clamp((s - 4.3) / .4);
-      const size = give > 0 ? .135 : .15 + .09 * inside / N;
-      hub.setAttribute('r', size);
-      total.style.fontSize = `${size * .56}px`;
-      total.textContent = inside && !give ? money(inside * EACH) : '';
+      shield.setAttribute('transform', `scale(${out(clamp(time / .9))})`);
+      total.style.display = inside && !give ? '' : 'none';
+      sum.textContent = money(inside * EACH);
       pot.style.display = give > 0 && gone < 1 ? '' : 'none';
-      pot.setAttribute('transform', `translate(0 ${-.6 * give}) scale(${1 + .16 * Math.sin(Math.PI * give) - .5 * gone})`);
+      pot.setAttribute('transform', `translate(0 ${-.6 * give}) scale(${.45 + .55 * give + .16 * Math.sin(Math.PI * give) - .5 * gone})`);
       pot.setAttribute('opacity', 1 - gone);
       const now = turns[(turn + (spin > .5 ? 1 : 0)) % N];
       if ($('legenda').textContent !== now) $('legenda').textContent = now;
@@ -127,7 +137,8 @@
 
   // At the bottom it turns along with the scrolling.
   {
-    const { draw } = wheel($('fim'), 5);
+    const { draw, hub } = wheel($('fim'), 5, ROOM);
+    hub.replaceWith(emblem($('fim')));
     const roll = () => {
       const left = document.documentElement.scrollHeight - innerHeight - scrollY;
       if (left < 1.5 * innerHeight) draw(5, still.matches ? 0 : 2 * Math.max(0, left) / innerHeight);
